@@ -1,0 +1,3 @@
+admin002@gmail.com    pin: 1111
+seller2@gmail.com      pin: 1111
+buyer2@gmail.com        pin: 1111

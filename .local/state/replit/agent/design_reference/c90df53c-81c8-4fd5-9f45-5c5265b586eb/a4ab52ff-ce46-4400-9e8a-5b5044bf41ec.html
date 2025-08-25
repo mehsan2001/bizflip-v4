@@ -1,0 +1,650 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizFlip - Pakistan's Premier Business & Franchise Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007BFF',
+                        secondary: '#6C757D',
+                        accent: '#28A745',
+                        error: '#DC3545',
+                        background: '#F8F9FA'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-inter bg-background">
+    <!-- @COMPONENT: Header [navigation, auth buttons] -->
+    <header class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gray-900">BizFlip</span>
+                    </div>
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium">Home</a>
+                        <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium">Businesses</a>
+                        <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium">Franchises</a>
+                        <a href="#" class="text-gray-700 hover:text-primary transition-colors font-medium">About</a>
+                    </nav>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button data-event="click:handleLogin" class="text-gray-700 hover:text-primary font-medium transition-colors">Login</button>
+                    <button data-event="click:handleSignup" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors font-medium">Get Started</button>
+                    <button class="md:hidden text-gray-700">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: HeroSection [main value proposition, CTA] -->
+    <section class="bg-gradient-to-br from-primary to-blue-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl lg:text-5xl font-bold leading-tight mb-6">
+                        Pakistan's Premier Business & Franchise Marketplace
+                    </h1>
+                    <p class="text-xl text-blue-100 mb-8 leading-relaxed">
+                        Discover profitable businesses for sale, explore franchise opportunities, and connect with verified buyers and sellers across Pakistan.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button data-event="click:handleGetStarted" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors flex items-center justify-center">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Start Your Journey
+                        </button>
+                        <button data-event="click:handleBrowse" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors">
+                            Browse Listings
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-6 mt-8 text-blue-100">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-shield-alt text-accent"></i>
+                            <span>Verified Listings</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-users text-accent"></i>
+                            <span>Trusted Community</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:block">
+                    <!-- Professional business illustration or dashboard preview -->
+                    <div class="bg-white rounded-2xl shadow-2xl p-6 transform rotate-3 hover:rotate-0 transition-transform duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-3 h-3 bg-error rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                            <div class="w-3 h-3 bg-accent rounded-full"></div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="h-4 bg-gray-200 rounded animate-pulse"></div>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="h-16 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-store text-primary"></i>
+                                </div>
+                                <div class="h-16 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-chart-bar text-accent"></i>
+                                </div>
+                                <div class="h-16 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-handshake text-purple-500"></i>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="h-3 bg-gray-200 rounded"></div>
+                                <div class="h-3 bg-gray-200 rounded w-3/4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- @COMPONENT: StatsSection [trust indicators, numbers] -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-primary" data-bind="stats.activeListings">500+</div>
+                    <div class="text-secondary font-medium">Active Listings</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-primary" data-bind="stats.successfulDeals">Rs 2.5B</div>
+                    <div class="text-secondary font-medium">Deals Facilitated</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-primary" data-bind="stats.verifiedUsers">10,000+</div>
+                    <div class="text-secondary font-medium">Verified Users</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-primary" data-bind="stats.cities">15+</div>
+                    <div class="text-secondary font-medium">Cities Covered</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: StatsSection -->
+
+    <!-- @COMPONENT: FeaturedListings [carousel of top listings] -->
+    <section class="py-20 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Featured Opportunities</h2>
+                <p class="text-lg text-secondary max-w-2xl mx-auto">Discover hand-picked businesses and franchises with verified credentials and transparent financials.</p>
+            </div>
+            
+            <div class="relative">
+                <!-- Carousel Controls -->
+                <button data-event="click:handlePrevSlide" class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 w-12 h-12 bg-white rounded-full shadow-lg border border-gray-200 flex items-center justify-center text-gray-600 hover:text-primary transition-colors z-10">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button data-event="click:handleNextSlide" class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 w-12 h-12 bg-white rounded-full shadow-lg border border-gray-200 flex items-center justify-center text-gray-600 hover:text-primary transition-colors z-10">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <!-- @MAP: featuredListings.map(listing => ( -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 overflow-hidden">
+                    <!-- Business Listing Card 1 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow group" data-mock="true">
+                        <!-- Modern e-commerce warehouse with organized inventory shelves -->
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="E-commerce warehouse business" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" data-mock-image="true" />
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium">E-commerce</span>
+                                <div class="flex items-center space-x-1 text-yellow-400">
+                                    <i class="fas fa-star text-xs"></i>
+                                    <span class="text-sm text-secondary font-medium" data-bind="listing.rating">4.8</span>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-primary transition-colors" data-bind="listing.title">Profitable E-commerce Store</h3>
+                            <p class="text-secondary mb-4 line-clamp-2" data-bind="listing.description">Established online store with strong supplier relationships and automated fulfillment. Consistent monthly revenue with growth potential.</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Monthly Revenue:</span>
+                                    <span class="font-semibold text-gray-900" data-bind="listing.monthlyRevenue">Rs 450,000</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Location:</span>
+                                    <span class="font-semibold text-gray-900" data-bind="listing.location">Karachi</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-2xl font-bold text-primary" data-bind="listing.price">Rs 2,500,000</div>
+                                    <div class="text-sm text-secondary">Asking Price</div>
+                                </div>
+                                <button data-event="click:handleViewDetails" data-listing-id="1" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors font-medium">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Franchise Listing Card 2 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow group" data-mock="true">
+                        <!-- Modern restaurant interior with customers dining -->
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Restaurant franchise opportunity" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" data-mock-image="true" />
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-green-100 text-accent px-3 py-1 rounded-full text-sm font-medium">Franchise</span>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-shield-check text-accent text-sm"></i>
+                                    <span class="text-sm text-secondary font-medium">Verified</span>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-primary transition-colors" data-bind="listing.title">Premium Food Franchise</h3>
+                            <p class="text-secondary mb-4 line-clamp-2" data-bind="listing.description">Established restaurant chain with proven business model. Comprehensive training and ongoing support included.</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Franchise Fee:</span>
+                                    <span class="font-semibold text-gray-900" data-bind="listing.franchiseFee">Rs 1,200,000</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Locations Available:</span>
+                                    <span class="font-semibold text-gray-900" data-bind="listing.locations">Lahore, Islamabad</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-2xl font-bold text-accent" data-bind="listing.investment">Rs 3,500,000</div>
+                                    <div class="text-sm text-secondary">Total Investment</div>
+                                </div>
+                                <button data-event="click:handleViewDetails" data-listing-id="2" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors font-medium">
+                                    Learn More
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Business Card 3 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow group" data-mock="true">
+                        <!-- Professional medical clinic with modern equipment -->
+                        <img src="https://pixabay.com/get/gf83d6b95a2b08a7802d003092c9f612e355d34bf67a59d3fb2b8d4a05871b60bbb52440180232b41885f56e50a19f2e1d62f0b499b4cffd2f6da06833c61ea18_1280.jpg" alt="Medical clinic business" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" data-mock-image="true" />
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-medium">Healthcare</span>
+                                <div class="flex items-center space-x-1 text-yellow-400">
+                                    <i class="fas fa-star text-xs"></i>
+                                    <span class="text-sm text-secondary font-medium" data-bind="listing.rating">4.9</span>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2 group-hover:text-primary transition-colors" data-bind="listing.title">Established Medical Clinic</h3>
+                            <p class="text-secondary mb-4 line-clamp-2" data-bind="listing.description">Well-equipped clinic with loyal patient base and experienced staff. Prime location with excellent growth potential.</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Monthly Profit:</span>
+                                    <span class="font-semibold text-gray-900" data-bind="listing.monthlyProfit">Rs 350,000</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-secondary">Established:</span>
+                                    <span class="font-semibold text-gray-900" data-bind="listing.established">2018</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-2xl font-bold text-primary" data-bind="listing.price">Rs 4,200,000</div>
+                                    <div class="text-sm text-secondary">Asking Price</div>
+                                </div>
+                                <button data-event="click:handleViewDetails" data-listing-id="3" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors font-medium">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+
+            <div class="text-center mt-12">
+                <button data-event="click:handleViewAllListings" class="bg-white border-2 border-primary text-primary px-8 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-colors">
+                    View All Listings
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FeaturedListings -->
+
+    <!-- @COMPONENT: ServicesSection [platform features] -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Why Choose BizFlip?</h2>
+                <p class="text-lg text-secondary max-w-2xl mx-auto">We provide comprehensive tools and services to make buying and selling businesses safe, transparent, and successful.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="text-center group" data-mock="true">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-shield-check text-2xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Verified Listings</h3>
+                    <p class="text-secondary leading-relaxed">Every business listing is thoroughly verified by our expert team to ensure authenticity and accuracy of financial information.</p>
+                </div>
+
+                <div class="text-center group" data-mock="true">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-accent group-hover:text-white transition-colors">
+                        <i class="fas fa-calculator text-2xl text-accent group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Business Valuation</h3>
+                    <p class="text-secondary leading-relaxed">Advanced valuation tools help you determine fair market value using industry standards and comparable transactions.</p>
+                </div>
+
+                <div class="text-center group" data-mock="true">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-file-contract text-2xl text-purple-600 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Legal Templates</h3>
+                    <p class="text-secondary leading-relaxed">Pre-drafted agreement templates and legal documents tailored for Pakistani business transactions and regulations.</p>
+                </div>
+
+                <div class="text-center group" data-mock="true">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                        <i class="fas fa-lock text-2xl text-yellow-600 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Secure Transactions</h3>
+                    <p class="text-secondary leading-relaxed">Bank-level security with encrypted data storage and secure payment verification processes for all transactions.</p>
+                </div>
+
+                <div class="text-center group" data-mock="true">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-red-500 group-hover:text-white transition-colors">
+                        <i class="fas fa-headset text-2xl text-red-500 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Expert Support</h3>
+                    <p class="text-secondary leading-relaxed">Dedicated support team with business acquisition expertise to guide you through every step of the process.</p>
+                </div>
+
+                <div class="text-center group" data-mock="true">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-chart-line text-2xl text-indigo-600 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Market Analytics</h3>
+                    <p class="text-secondary leading-relaxed">Comprehensive market insights and analytics to help you make informed decisions about pricing and timing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ServicesSection -->
+
+    <!-- @COMPONENT: ProcessSection [how it works] -->
+    <section class="py-20 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">How BizFlip Works</h2>
+                <p class="text-lg text-secondary max-w-2xl mx-auto">Simple, transparent process designed to connect serious buyers with verified sellers efficiently.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- For Sellers -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-store text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">For Sellers</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Create Your Listing</h4>
+                                <p class="text-secondary text-sm">Upload business details, financials, and photos. Our team verifies all information for accuracy.</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Get Verified</h4>
+                                <p class="text-secondary text-sm">Complete verification process and receive your trusted seller badge for better visibility.</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Connect with Buyers</h4>
+                                <p class="text-secondary text-sm">Receive qualified inquiries from verified buyers and manage communications through our secure platform.</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">4</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Close the Deal</h4>
+                                <p class="text-secondary text-sm">Complete the transaction with legal support and secure payment processing.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- For Buyers -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-user-tie text-accent"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">For Buyers</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Explore Opportunities</h4>
+                                <p class="text-secondary text-sm">Browse verified listings, use advanced filters, and save your favorite opportunities for later review.</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Submit Interest</h4>
+                                <p class="text-secondary text-sm">Express serious interest and provide proof of funds to gain access to detailed financial information.</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Due Diligence</h4>
+                                <p class="text-secondary text-sm">Access complete business records, conduct valuation analysis, and arrange site visits as needed.</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">4</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Make an Offer</h4>
+                                <p class="text-secondary text-sm">Submit your offer and negotiate terms with seller support and legal guidance throughout the process.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ProcessSection -->
+
+    <!-- @COMPONENT: TestimonialsSection [social proof] -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Success Stories</h2>
+                <p class="text-lg text-secondary max-w-2xl mx-auto">Real experiences from buyers and sellers who achieved their goals through BizFlip.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-background rounded-2xl p-8 border border-gray-100" data-mock="true">
+                    <div class="flex items-center space-x-1 text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">"BizFlip made it incredibly easy to sell my restaurant. The verification process gave buyers confidence, and I received multiple serious offers within weeks."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-semibold">AH</div>
+                        <div>
+                            <div class="font-semibold text-gray-900" data-bind="testimonial.name">Ahmad Hassan</div>
+                            <div class="text-sm text-secondary" data-bind="testimonial.role">Restaurant Owner, Lahore</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-background rounded-2xl p-8 border border-gray-100" data-mock="true">
+                    <div class="flex items-center space-x-1 text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">"Found the perfect franchise opportunity through BizFlip. The detailed financial analysis tools helped me make an informed decision with confidence."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-semibold">SK</div>
+                        <div>
+                            <div class="font-semibold text-gray-900" data-bind="testimonial.name">Sara Khan</div>
+                            <div class="text-sm text-secondary" data-bind="testimonial.role">Franchise Owner, Islamabad</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-background rounded-2xl p-8 border border-gray-100" data-mock="true">
+                    <div class="flex items-center space-x-1 text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">"The platform's security and verification process made me feel safe throughout the entire transaction. Professional service from start to finish."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-semibold">MA</div>
+                        <div>
+                            <div class="font-semibold text-gray-900" data-bind="testimonial.name">Muhammad Ali</div>
+                            <div class="text-sm text-secondary" data-bind="testimonial.role">Business Buyer, Karachi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: TestimonialsSection -->
+
+    <!-- @COMPONENT: CTASection [final conversion] -->
+    <section class="py-20 bg-primary">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h2 class="text-3xl lg:text-4xl font-bold mb-6">Ready to Start Your Business Journey?</h2>
+            <p class="text-xl text-blue-100 mb-8 leading-relaxed">Join thousands of successful entrepreneurs who have found their perfect business opportunity through BizFlip.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button data-event="click:handleSellerSignup" class="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors flex items-center justify-center">
+                    <i class="fas fa-upload mr-3"></i>
+                    List Your Business
+                </button>
+                <button data-event="click:handleBuyerSignup" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors flex items-center justify-center">
+                    <i class="fas fa-search mr-3"></i>
+                    Find Opportunities
+                </button>
+            </div>
+            <p class="text-blue-200 text-sm mt-6">No registration fees • Secure platform • Expert support</p>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CTASection -->
+
+    <!-- @COMPONENT: Footer [links, legal, contact] -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold">BizFlip</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">Pakistan's premier marketplace for buying and selling businesses and franchises. Connecting entrepreneurs with opportunities.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Marketplace</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Browse Businesses</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">View Franchises</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">List Your Business</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Valuation Tools</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Market Analytics</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Legal Templates</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Safety Guide</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Contact Info</h4>
+                    <div class="space-y-3 text-gray-400">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope w-5"></i>
+                            <span>support@bizflip.pk</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone w-5"></i>
+                            <span>+92 300 1234567</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt w-5"></i>
+                            <span>Karachi, Pakistan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="md:flex md:items-center md:justify-between">
+                    <div class="text-gray-400 text-sm">
+                        © 2024 BizFlip. All rights reserved.
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <ul class="flex space-x-6 text-sm text-gray-400">
+                            <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, or state management
+        (function() {
+            // Basic interactions and UI enhancements
+            console.log('BizFlip marketplace initialized');
+            
+            // Carousel functionality placeholder
+            let currentSlide = 0;
+            const totalSlides = 3;
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Add active states for navigation
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-1px)';
+                });
+                link.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
